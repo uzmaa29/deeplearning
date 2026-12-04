@@ -46,10 +46,3 @@ jupyter notebook
 - The VAE reconstructs worse than the plain autoencoder, but its latent space is the useful part.
 - Small test sets (coco8, 29 time-series points) mean the numbers are only a rough signal.
 
-## next
-
-- Finish the Fashion-MNIST MLP.
-- Retrain the CIFAR-10 comparison on the full data with more epochs.
-- Save generated DCGAN images and YOLO detection outputs into the repo.
-- Tune the augmentation settings.
-- Add a `requirements.txt`.
