@@ -6,18 +6,18 @@ my practice repo for deep learning. i made most of these while learning so they'
 
 | notebook | what it is | dataset | what it shows |
 |---|---|---|---|
-| `Neural_Network_Introduction` | mcculloch-pitts neuron for AND / OR / NOT, and a perceptron for AND | logic gates | basics of how a neuron works |
-| `customNN` | fully connected network from scratch in numpy, forward + backprop, with my own optimizers | mnist | ~96.8% test accuracy with a small training subset |
-| `MnistDigit` | from-scratch network, single layer vs multi layer, plus hyperparameter runs | mnist | single layer 91.7%, multi layer 96.6% test accuracy |
-| `DNN` | deep network + hyperparameter / optimizer comparison | mnist | optimizer runs got ~96.1% and ~96.3% test accuracy |
-| `MLP_FASHION` | started an mlp on fashion-mnist | fashion-mnist | only data loading and sample images so far, model not built yet |
-| `regularizatn` | baseline vs l1, l2, dropout, batch norm, early stopping (keras) | mnist | baseline 98.2%, dropout 98.3%, batch norm 98.1%, l2 97.5%, l1 97.1%, early stopping 97.0% test accuracy |
-| `DATAAUG` | cnn with and without data augmentation | cifar-10 | baseline 69.1% vs augmented 68.6%. augmentation didn't help here, settings probably need tuning |
-| `custom_cnn_vs_vgg16_cifar10` | custom cnn vs vgg16 transfer learning (frozen features) | cifar-10 (subset, 2000 test images) | cnn 49.6% vs vgg16 64.6% test accuracy, with just 5 and 3 epochs |
-| `RNNvsLSTM` | simplernn vs lstm, uses last 12 months to predict next month | airline passengers | lstm a bit better: rmse 56.2 vs 60.0, mae 47.5 vs 50.9 |
-| `AE_vs_VAE` | autoencoder vs variational autoencoder, 16-dim latent space for the ae | mnist | reconstruction mse: ae 0.0153, vae 0.0417 (vae loses some reconstruction but gets a smoother latent space) |
-| `dcgan_exp` | mnist experiments: dcgan, a teacher cnn, pruning and knowledge distillation | mnist (subsets) | teacher ~96.3% accuracy, pruned model 96.8%; dcgan trained for 5 epochs |
-| `yolov11_unet_demo` | yolov11 object detection + a u-net for segmentation | coco8 (yolo), oxford-iiit pet (u-net) | yolo map@0.50 0.68 on coco8's tiny val set; u-net iou 0.65 after 5 epochs |
+| `notebooks/01_fundamentals/neural_network_introduction` | mcculloch-pitts neuron for AND / OR / NOT, and a perceptron for AND | logic gates | basics of how a neuron works |
+| `notebooks/01_fundamentals/custom_nn` | fully connected network from scratch in numpy, forward + backprop, with my own optimizers | mnist | ~96.8% test accuracy with a small training subset |
+| `notebooks/01_fundamentals/mnist_digit` | from-scratch network, single layer vs multi layer, plus hyperparameter runs | mnist | single layer 91.7%, multi layer 96.6% test accuracy |
+| `notebooks/01_fundamentals/dnn_hyperparameters` | deep network + hyperparameter / optimizer comparison | mnist | optimizer runs got ~96.1% and ~96.3% test accuracy |
+| `notebooks/wip/mlp_fashion` | started an mlp on fashion-mnist | fashion-mnist | only data loading and sample images so far, model not built yet |
+| `notebooks/02_regularization/regularization` | baseline vs l1, l2, dropout, batch norm, early stopping (keras) | mnist | baseline 98.2%, dropout 98.3%, batch norm 98.1%, l2 97.5%, l1 97.1%, early stopping 97.0% test accuracy |
+| `notebooks/02_regularization/data_augmentation` | cnn with and without data augmentation | cifar-10 | baseline 69.1% vs augmented 68.6%. augmentation didn't help here, settings probably need tuning |
+| `notebooks/03_cnn_transfer_learning/custom_cnn_vs_vgg16_cifar10` | custom cnn vs vgg16 transfer learning (frozen features) | cifar-10 (subset, 2000 test images) | cnn 49.6% vs vgg16 64.6% test accuracy, with just 5 and 3 epochs |
+| `notebooks/04_sequence_models/rnn_vs_lstm` | simplernn vs lstm, uses last 12 months to predict next month | airline passengers | lstm a bit better: rmse 56.2 vs 60.0, mae 47.5 vs 50.9 |
+| `notebooks/05_generative/ae_vs_vae` | autoencoder vs variational autoencoder, 16-dim latent space for the ae | mnist | reconstruction mse: ae 0.0153, vae 0.0417 (vae loses some reconstruction but gets a smoother latent space) |
+| `notebooks/05_generative/dcgan_experiments` | mnist experiments: dcgan, a teacher cnn, pruning and knowledge distillation | mnist (subsets) | teacher ~96.3% accuracy, pruned model 96.8%; dcgan trained for 5 epochs |
+| `notebooks/06_detection_segmentation/yolov11_unet_demo` | yolov11 object detection + a u-net for segmentation | coco8 (yolo), oxford-iiit pet (u-net) | yolo map@0.50 0.68 on coco8's tiny val set; u-net iou 0.65 after 5 epochs |
 
 ## tech stack
 
@@ -32,8 +32,25 @@ locally:
 ```
 git clone https://github.com/uzmaa29/deeplearning.git
 cd deeplearning
-pip install tensorflow numpy pandas matplotlib scikit-learn tensorflow-datasets ultralytics
-jupyter notebook
+pip install -r requirements.txt
+jupyter notebook notebooks/
+```
+
+the `wip/` notebook is unfinished.
+
+## layout
+
+notebooks are grouped by topic, in the order they build on each other:
+
+```
+notebooks/
+├── 01_fundamentals/            neurons, mlps from scratch, keras basics, hyperparameters
+├── 02_regularization/          l1/l2, dropout, batch norm, early stopping, data augmentation
+├── 03_cnn_transfer_learning/   custom cnn vs vgg16
+├── 04_sequence_models/         simplernn vs lstm
+├── 05_generative/              autoencoder vs vae, dcgan and distillation
+├── 06_detection_segmentation/  yolov11 and u-net
+└── wip/                        work in progress
 ```
 
 ## what i learned

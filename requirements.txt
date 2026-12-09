@@ -1,0 +1,11 @@
+# Unpinned on purpose: these were not version-tested against the notebooks.
+# Pin versions after running the notebooks once (`pip freeze`).
+numpy
+pandas
+matplotlib
+scikit-learn
+tensorflow
+tensorflow-datasets
+tensorflow-model-optimization
+tf-keras
+ultralytics
